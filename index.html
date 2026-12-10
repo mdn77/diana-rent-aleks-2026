@@ -2,8 +2,10 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <meta name="text-scale" content="scale">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f5f6b'/%3E%3Ctext x='32' y='44' font-family='Arial,Helvetica,sans-serif' font-size='26' font-weight='700' fill='%23ffffff' text-anchor='middle'%3E%D0%90%D0%A0%3C/text%3E%3C/svg%3E">
   <title>Квартиры на сутки в с. Александровском — для командировки и отдыха</title>
   <meta name="description" content="12 квартир на сутки в с. Александровском, Томская область. Отчётные документы, кассовый чек, договор. Заселение 24/7, бронь без карты. +7 913 818-13-74">
@@ -78,6 +80,8 @@
   </script>
 </head>
 <body class="is-loading">
+  <a class="skip-link" href="#apartments">Перейти к квартирам</a>
+
   <div class="preloader" id="preloader" aria-hidden="true">
     <div class="preloader__mark">АР</div>
     <div class="preloader__line"><span></span></div>
@@ -117,11 +121,16 @@
         <span class="brand__text">Александровское<em>Резиденс</em></span>
       </a>
       <nav class="nav" id="nav" aria-label="Основная навигация">
-        <a href="#apartments">Квартиры</a>
-        <a href="#audience">Командировка</a>
-        <a href="#comfort">Удобства</a>
-        <a href="#documents">Документы</a>
-        <a href="#location">Адреса</a>
+        <button class="burger" id="burger" type="button" popovertarget="navList" popovertargetaction="toggle" aria-controls="navList" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button>
+        <ul class="nav__list" id="navList" popover="auto">
+          <li><a href="#apartments">Квартиры</a></li>
+          <li><a href="#audience">Командировка</a></li>
+          <li><a href="#comfort">Удобства</a></li>
+          <li><a href="#documents">Документы</a></li>
+          <li><a href="#location">Адреса</a></li>
+          <li class="nav__extra"><a href="tel:+79138181374">+7 913 818-13-74</a></li>
+          <li class="nav__extra"><button class="btn btn--primary btn--block js-book" type="button">Забронировать</button></li>
+        </ul>
       </nav>
       <div class="header__actions">
         <a class="header__phone" href="tel:+79138181374">
@@ -129,7 +138,6 @@
           <span>+7 913 818-13-74</span>
         </a>
         <button class="btn btn--primary btn--sm js-book" type="button">Забронировать</button>
-        <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button>
       </div>
     </div>
   </header>
@@ -161,7 +169,10 @@
 
         <div class="hero__media reveal">
           <figure class="hero__photo" data-depth="0.06">
-            <img src="assets/hero-interior.jpg" alt="Светлая квартира для гостей в селе Александровском" width="1672" height="941" fetchpriority="high">
+            <picture>
+              <source type="image/webp" srcset="assets/hero-interior-480.webp 480w, assets/hero-interior-960.webp 960w, assets/hero-interior-1600.webp 1600w" sizes="(max-width:760px) 100vw, (max-width:1080px) 100vw, 50vw">
+              <img src="assets/hero-interior.jpg" alt="Светлая квартира для гостей в селе Александровском" width="1672" height="941" fetchpriority="high" decoding="async">
+            </picture>
           </figure>
           <div class="hero__badge hero__badge--price" data-depth="0.13">
             <span class="hero__badge-label">от</span>
@@ -176,7 +187,8 @@
       </div>
 
       <div class="container">
-        <form class="searchbar reveal" id="searchForm" aria-label="Поиск квартиры">
+        <search aria-label="Поиск квартиры">
+          <form class="searchbar reveal" id="searchForm" aria-label="Параметры поиска квартиры">
           <label class="field">
             <span>Заезд</span>
             <span class="field__control"><svg><use href="#i-calendar"></use></svg><input type="date" id="searchIn" name="checkin"></span>
@@ -207,7 +219,8 @@
             </span>
           </label>
           <button class="btn btn--primary searchbar__submit" type="submit"><svg><use href="#i-search"></use></svg> Найти</button>
-        </form>
+          </form>
+        </search>
       </div>
     </section>
 
@@ -347,7 +360,10 @@
       <div class="container comfort__grid">
         <div class="comfort__media reveal">
           <figure class="comfort__photo" data-depth="0.10">
-            <img src="assets/comfort-kitchen.jpg" alt="Оборудованная кухня в квартире" loading="lazy" width="1448" height="1086">
+            <picture>
+              <source type="image/webp" srcset="assets/comfort-kitchen-480.webp 480w, assets/comfort-kitchen-960.webp 960w, assets/comfort-kitchen-1600.webp 1600w" sizes="(max-width:1080px) 100vw, 50vw">
+              <img src="assets/comfort-kitchen.jpg" alt="Оборудованная кухня в квартире" loading="lazy" decoding="async" width="1448" height="1086">
+            </picture>
           </figure>
           <div class="comfort__note">
             <svg><use href="#i-coffee"></use></svg>
@@ -540,15 +556,23 @@
   </div>
 
   <dialog class="modal" id="modal" aria-labelledby="modalTitle">
-    <form class="modal__card" id="bookForm" method="dialog">
+    <form class="modal__card" id="bookForm" method="dialog" novalidate aria-labelledby="modalTitle">
       <button class="modal__close" type="button" data-close aria-label="Закрыть"><span></span><span></span></button>
       <span class="kicker">Бронирование</span>
       <h3 id="modalTitle">Оставьте заявку</h3>
       <p class="modal__lead">Откроем готовое сообщение в WhatsApp — останется нажать «Отправить». Или позвоните: администратор на связи круглосуточно.</p>
 
       <div class="modal__grid">
-        <label class="field field--stack"><span>Ваше имя</span><input id="bookName" name="name" placeholder="Как к вам обращаться" autocomplete="name" required></label>
-        <label class="field field--stack"><span>Телефон</span><input id="bookPhone" name="phone" type="tel" placeholder="+7 999 000-00-00" autocomplete="tel" required></label>
+        <label class="field field--stack">
+          <span>Ваше имя <i aria-hidden="true">*</i></span>
+          <input id="bookName" name="name" type="text" placeholder="Как к вам обращаться" autocomplete="name" enterkeyhint="next" aria-describedby="bookNameError" required>
+          <span class="field__error" id="bookNameError" aria-live="polite"></span>
+        </label>
+        <label class="field field--stack">
+          <span>Телефон <i aria-hidden="true">*</i></span>
+          <input id="bookPhone" name="phone" type="tel" inputmode="tel" placeholder="+7 999 000-00-00" autocomplete="tel" enterkeyhint="done" aria-describedby="bookPhoneError" required>
+          <span class="field__error" id="bookPhoneError" aria-live="polite"></span>
+        </label>
         <label class="field field--stack"><span>Заезд</span><input id="bookIn" name="checkin" type="date"></label>
         <label class="field field--stack"><span>Выезд</span><input id="bookOut" name="checkout" type="date"></label>
         <label class="field field--stack"><span>Гостей</span>

@@ -119,7 +119,10 @@
       data-mood="${a.mood.join(' ')}"
       data-price="${a.price}">
       <div class="card__media">
-        <img src="assets/apt-${i + 1}.jpg" alt="${a.name} — интерьер" loading="lazy" width="1448" height="1086">
+        <picture>
+          <source type="image/webp" srcset="assets/apt-${i + 1}-480.webp 480w, assets/apt-${i + 1}-960.webp 960w, assets/apt-${i + 1}-1600.webp 1600w" sizes="(max-width:760px) 100vw, (max-width:1080px) 50vw, 33vw">
+          <img src="assets/apt-${i + 1}.jpg" alt="${a.name} — интерьер" loading="lazy" decoding="async" width="1448" height="1086">
+        </picture>
         <span class="card__badge">${a.catName}</span>
         <span class="card__num">${a.n}</span>
       </div>
@@ -259,24 +262,50 @@
   else window.addEventListener('load', () => setTimeout(finishLoading, 400));
   setTimeout(finishLoading, 1800);
 
-  /* ---------------- Шапка и мобильное меню ---------------- */
+  /* ---------------- Шапка и мобильное меню (нативный popover) ---------------- */
   const header = $('#header');
   const burger = $('#burger');
-  const nav = $('#nav');
+  const navList = $('#navList');
   const onScrollHeader = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
   onScrollHeader();
   window.addEventListener('scroll', onScrollHeader, { passive: true });
 
-  if (burger && nav) {
-    burger.addEventListener('click', () => {
-      const open = !nav.classList.contains('is-open');
-      nav.classList.toggle('is-open', open);
-      burger.classList.toggle('is-open', open);
-      burger.setAttribute('aria-expanded', String(open));
-    });
-    $$('#nav a').forEach((a) => a.addEventListener('click', () => {
-      nav.classList.remove('is-open');
-      burger.classList.remove('is-open');
+  if (navList && burger) {
+    const hasPopover = 'popover' in HTMLElement.prototype;
+    const collapsedMQ = window.matchMedia('(max-width:1080px)');
+
+    const syncNav = () => {
+      const collapsed = collapsedMQ.matches;
+      header.classList.toggle('is-wide', !collapsed);
+      if (hasPopover) {
+        if (collapsed && !navList.hasAttribute('popover')) navList.setAttribute('popover', 'auto');
+        if (!collapsed && navList.hasAttribute('popover')) navList.removeAttribute('popover');
+      } else {
+        navList.classList.add('nav--manual');
+        if (!collapsed) {
+          navList.classList.remove('is-open');
+          burger.setAttribute('aria-expanded', 'false');
+        }
+      }
+    };
+    if (collapsedMQ.addEventListener) collapsedMQ.addEventListener('change', syncNav);
+    else if (collapsedMQ.addListener) collapsedMQ.addListener(syncNav);
+    syncNav();
+
+    if (hasPopover) {
+      navList.addEventListener('toggle', (e) => {
+        burger.setAttribute('aria-expanded', String(e.newState === 'open'));
+      });
+    } else {
+      burger.addEventListener('click', () => {
+        const open = !navList.classList.contains('is-open');
+        navList.classList.toggle('is-open', open);
+        burger.setAttribute('aria-expanded', String(open));
+      });
+    }
+    $$('a', navList).forEach((a) => a.addEventListener('click', () => {
+      if (hasPopover && navList.matches(':popover-open')) navList.hidePopover();
+      else navList.classList.remove('is-open');
       burger.setAttribute('aria-expanded', 'false');
     }));
   }
@@ -414,8 +443,36 @@
   }
 
   if (form) {
+    const nameInput = $('#bookName');
+    const phoneInput = $('#bookPhone');
+    const fields = [nameInput, phoneInput].filter(Boolean);
+
+    const validate = (input) => {
+      if (!input) return true;
+      const errEl = document.getElementById(`${input.id}Error`);
+      let msg = '';
+      if (input === nameInput && input.value.trim().length < 2) msg = 'Укажите имя — от 2 символов.';
+      if (input === phoneInput && input.value.replace(/\D/g, '').length < 10) msg = 'Укажите телефон — не менее 10 цифр.';
+      if (errEl) errEl.textContent = msg;
+      input.classList.toggle('is-invalid', Boolean(msg));
+      input.setAttribute('aria-invalid', String(Boolean(msg)));
+      return !msg;
+    };
+
+    fields.forEach((input) => {
+      input.addEventListener('blur', () => validate(input));
+      input.addEventListener('input', () => {
+        if (input.classList.contains('is-invalid')) validate(input);
+      });
+    });
+
     form.addEventListener('submit', (e) => {
       e.preventDefault();
+      const firstInvalid = fields.find((input) => !validate(input));
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
       const name = $('#bookName').value.trim();
       const phone = $('#bookPhone').value.trim();
       const checkin = $('#bookIn').value;
