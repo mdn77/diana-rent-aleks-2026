@@ -27,7 +27,7 @@
 <link rel="icon" href="/diana-rent-aleks-2026/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/diana-rent-aleks-2026/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/diana-rent-aleks-2026/site.webmanifest">
-<link rel="stylesheet" href="/diana-rent-aleks-2026/assets/css/style.css?v=1797277963">
+<link rel="stylesheet" href="/diana-rent-aleks-2026/assets/css/style.css?v=1797303391">
 <script type="application/ld+json">{
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -58,7 +58,8 @@
     "description": "Трёхместный стандарт для бригады. Общая кухня и ванная.",
     "url": "https://gazovikhotel.ru/nomera/standart-5-50",
     "image": [
-        "https://gazovikhotel.ru/assets/img/yandex/yandex-05.webp"
+        "https://gazovikhotel.ru/assets/img/rooms/apt-7.webp",
+        "https://gazovikhotel.ru/assets/img/yandex/yandex-06.webp"
     ],
     "occupancy": {
         "@type": "BedDetails",
@@ -171,9 +172,20 @@
   <div class="container room-detail">
     <div class="room-detail__media">
       <figure class="room-detail__main">
-        <img id="roomMain" src="/diana-rent-aleks-2026/assets/img/yandex/yandex-05.webp" alt="Стандарт №5 — фото 1" width="900" height="620" fetchpriority="high">
+        <img id="roomMain" src="/diana-rent-aleks-2026/assets/img/rooms/apt-7.webp" alt="Стандарт №5 — фото 1" width="900" height="620" fetchpriority="high">
       </figure>
-          </div>
+            <div class="room-detail__thumbs">
+                <button type="button" class="room-thumb is-active" data-src="/diana-rent-aleks-2026/assets/img/rooms/apt-7.webp" aria-label="Фото 1">
+          <img src="/diana-rent-aleks-2026/assets/img/rooms/apt-7.webp" alt="" loading="lazy" width="160" height="110">
+        </button>
+                <button type="button" class="room-thumb " data-src="/diana-rent-aleks-2026/assets/img/yandex/yandex-06.webp" aria-label="Фото 2">
+          <img src="/diana-rent-aleks-2026/assets/img/yandex/yandex-06.webp" alt="" loading="lazy" width="160" height="110">
+        </button>
+              </div>
+            <button type="button" class="room-detail__zoom" id="roomZoom" aria-label="Открыть фото крупнее">
+        <svg aria-hidden="true"><use href="#i-search"></use></svg> Смотреть фото
+      </button>
+    </div>
 
     <div class="room-detail__info">
       <div class="room-detail__top">
@@ -203,7 +215,7 @@
     <div class="rooms-grid">
       <article class="room-card">
   <a class="room-card__media" href="/diana-rent-aleks-2026/nomera/standart-4-40/">
-    <img src="/diana-rent-aleks-2026/assets/img/yandex/yandex-04.webp" alt="Стандарт №4 — гостиница «Газовик»" loading="lazy" decoding="async" width="640" height="420">
+    <img src="/diana-rent-aleks-2026/assets/img/rooms/apt-6.webp" alt="Стандарт №4 — гостиница «Газовик»" loading="lazy" decoding="async" width="640" height="420">
     <span class="room-card__class">Стандарт</span>  </a>
   <div class="room-card__body">
     <h3><a href="/diana-rent-aleks-2026/nomera/standart-4-40/">Стандарт №4</a></h3>
@@ -222,7 +234,7 @@
 </article>
 <article class="room-card">
   <a class="room-card__media" href="/diana-rent-aleks-2026/nomera/lyuks-1-10/">
-    <img src="/diana-rent-aleks-2026/assets/img/yandex/yandex-01.webp" alt="Люкс №1 — гостиница «Газовик»" loading="lazy" decoding="async" width="640" height="420">
+    <img src="/diana-rent-aleks-2026/assets/img/rooms/apt-3.webp" alt="Люкс №1 — гостиница «Газовик»" loading="lazy" decoding="async" width="640" height="420">
     <span class="room-card__class">Люкс</span>  </a>
   <div class="room-card__body">
     <h3><a href="/diana-rent-aleks-2026/nomera/lyuks-1-10/">Люкс №1</a></h3>
@@ -241,7 +253,7 @@
 </article>
 <article class="room-card">
   <a class="room-card__media" href="/diana-rent-aleks-2026/nomera/lyuks-2-20/">
-    <img src="/diana-rent-aleks-2026/assets/img/yandex/yandex-02.webp" alt="Люкс №2 — гостиница «Газовик»" loading="lazy" decoding="async" width="640" height="420">
+    <img src="/diana-rent-aleks-2026/assets/img/rooms/apt-4.webp" alt="Люкс №2 — гостиница «Газовик»" loading="lazy" decoding="async" width="640" height="420">
     <span class="room-card__class">Люкс</span>  </a>
   <div class="room-card__body">
     <h3><a href="/diana-rent-aleks-2026/nomera/lyuks-2-20/">Люкс №2</a></h3>
@@ -312,8 +324,27 @@
 </footer>
 
 <div class="float-actions">
-  <a class="fab fab--wa" href="https://wa.me/79138181374" target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg><use href="#i-whatsapp"></use></svg></a>    <button class="fab fab--ai" type="button" id="aiOpen" aria-controls="aiPanel" aria-expanded="false" aria-label="Открыть ИИ-консультанта"><svg><use href="#i-chat"></use></svg><span class="fab__label">Спросить ИИ</span></button>
+  <a class="fab fab--wa" href="https://wa.me/79138181374" target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg><use href="#i-whatsapp"></use></svg></a>    <button class="fab fab--ai js-ai-open" type="button" aria-controls="aiPanel" aria-expanded="false" aria-label="Открыть ИИ-консультанта"><svg><use href="#i-chat"></use></svg><span class="fab__label">Спросить ИИ</span></button>
 </div>
+
+<nav class="mobile-bar" aria-label="Быстрые действия">
+  <a href="tel:+79138181374">
+    <svg aria-hidden="true"><use href="#i-phone"></use></svg>
+    Позвонить
+  </a>
+    <a href="https://wa.me/79138181374" target="_blank" rel="noopener">
+    <svg aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+    WhatsApp
+  </a>
+    <button class="mobile-bar__ai js-ai-open" type="button" aria-controls="aiPanel" aria-expanded="false">
+    <svg aria-hidden="true"><use href="#i-chat"></use></svg>
+    ИИ-чат
+  </button>
+  <a class="mobile-bar__book" href="/diana-rent-aleks-2026/bronirovanie/">
+    <svg aria-hidden="true"><use href="#i-calendar"></use></svg>
+    Забронировать
+  </a>
+</nav>
 
 <section class="ai-panel" id="aiPanel" aria-label="ИИ-консультант" hidden>
   <header class="ai-panel__head">
@@ -346,7 +377,7 @@
 window.GZH = {
   metrikaId: 0};
 </script>
-<script src="/diana-rent-aleks-2026/assets/js/main.js?v=1797278162" defer></script>
+<script src="/diana-rent-aleks-2026/assets/js/main.js?v=1797303566" defer></script>
 
 <script>
 document.addEventListener('submit', function (e) {

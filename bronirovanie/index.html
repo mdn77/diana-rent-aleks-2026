@@ -27,7 +27,7 @@
 <link rel="icon" href="/diana-rent-aleks-2026/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/diana-rent-aleks-2026/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/diana-rent-aleks-2026/site.webmanifest">
-<link rel="stylesheet" href="/diana-rent-aleks-2026/assets/css/style.css?v=1797277963">
+<link rel="stylesheet" href="/diana-rent-aleks-2026/assets/css/style.css?v=1797303391">
 <script type="application/ld+json">{
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -125,7 +125,7 @@
   <div class="container booking-page">
     <div class="booking-page__form">
             <form class="booking-form" id="bookingForm" method="post" action="/api/booking" novalidate>
-  <input type="hidden" name="_csrf" value="843c4976a71f6a2afe76f613e92533f0dac5f31698253e93">  <input type="hidden" name="form_ts" value="1797299991">
+  <input type="hidden" name="_csrf" value="5e09e2d071f3bfb086e094db662d4ccc4db5777baf793c6d">  <input type="hidden" name="form_ts" value="1797303642">
   <div class="booking-form__hp" aria-hidden="true">
     <label>Не заполняйте это поле<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
   </div>
@@ -199,7 +199,7 @@
       <textarea name="comment" rows="3" maxlength="1000" placeholder="Время приезда, нужны ли документы для командировки, дети, животные"></textarea>
     </label>
     <label class="field field--captcha">
-      <span>Проверка: Сколько будет 8 + 6?</span>
+      <span>Проверка: Сколько будет 7 + 5?</span>
       <input type="number" name="captcha" required inputmode="numeric" placeholder="Ответ" aria-label="Ответ на проверочный вопрос">
     </label>
   </div>
@@ -295,8 +295,27 @@
 </footer>
 
 <div class="float-actions">
-  <a class="fab fab--wa" href="https://wa.me/79138181374" target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg><use href="#i-whatsapp"></use></svg></a>    <button class="fab fab--ai" type="button" id="aiOpen" aria-controls="aiPanel" aria-expanded="false" aria-label="Открыть ИИ-консультанта"><svg><use href="#i-chat"></use></svg><span class="fab__label">Спросить ИИ</span></button>
+  <a class="fab fab--wa" href="https://wa.me/79138181374" target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg><use href="#i-whatsapp"></use></svg></a>    <button class="fab fab--ai js-ai-open" type="button" aria-controls="aiPanel" aria-expanded="false" aria-label="Открыть ИИ-консультанта"><svg><use href="#i-chat"></use></svg><span class="fab__label">Спросить ИИ</span></button>
 </div>
+
+<nav class="mobile-bar" aria-label="Быстрые действия">
+  <a href="tel:+79138181374">
+    <svg aria-hidden="true"><use href="#i-phone"></use></svg>
+    Позвонить
+  </a>
+    <a href="https://wa.me/79138181374" target="_blank" rel="noopener">
+    <svg aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+    WhatsApp
+  </a>
+    <button class="mobile-bar__ai js-ai-open" type="button" aria-controls="aiPanel" aria-expanded="false">
+    <svg aria-hidden="true"><use href="#i-chat"></use></svg>
+    ИИ-чат
+  </button>
+  <a class="mobile-bar__book" href="/diana-rent-aleks-2026/bronirovanie/">
+    <svg aria-hidden="true"><use href="#i-calendar"></use></svg>
+    Забронировать
+  </a>
+</nav>
 
 <section class="ai-panel" id="aiPanel" aria-label="ИИ-консультант" hidden>
   <header class="ai-panel__head">
@@ -329,7 +348,7 @@
 window.GZH = {
   metrikaId: 0};
 </script>
-<script src="/diana-rent-aleks-2026/assets/js/main.js?v=1797278162" defer></script>
+<script src="/diana-rent-aleks-2026/assets/js/main.js?v=1797303566" defer></script>
 
 <script>
 document.addEventListener('submit', function (e) {

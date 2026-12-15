@@ -55,7 +55,7 @@
 
   /* ---------- ИИ-консультант ---------- */
   var aiPanel = document.getElementById('aiPanel');
-  var aiOpen = document.getElementById('aiOpen');
+  var aiOpeners = Array.from(document.querySelectorAll('.js-ai-open'));
   var aiClose = document.getElementById('aiClose');
   var aiForm = document.getElementById('aiForm');
   var aiInput = document.getElementById('aiInput');
@@ -63,17 +63,22 @@
   var history = [];
 
   function aiSetOpen(open) {
-    if (!aiPanel || !aiOpen) return;
+    if (!aiPanel || !aiOpeners.length) return;
     aiPanel.hidden = !open;
-    aiOpen.setAttribute('aria-expanded', open ? 'true' : 'false');
+    aiOpeners.forEach(function (b) { b.setAttribute('aria-expanded', open ? 'true' : 'false'); });
     if (open) {
       setTimeout(function () { if (aiInput) aiInput.focus(); }, 50);
     }
   }
-  if (aiOpen) aiOpen.addEventListener('click', function () { aiSetOpen(aiPanel.hidden); });
+  aiOpeners.forEach(function (btn) {
+    btn.addEventListener('click', function () { aiSetOpen(aiPanel.hidden); });
+  });
   if (aiClose) aiClose.addEventListener('click', function () { aiSetOpen(false); });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && aiPanel && !aiPanel.hidden) { aiSetOpen(false); aiOpen.focus(); }
+    if (e.key === 'Escape' && aiPanel && !aiPanel.hidden) {
+      aiSetOpen(false);
+      if (aiOpeners[0]) aiOpeners[0].focus();
+    }
   });
 
   function aiMessage(text, cls) {
@@ -163,6 +168,7 @@
 
   /* ---------- галерея номера ---------- */
   var mainImg = document.getElementById('roomMain');
+  var galleryItems = Array.from(document.querySelectorAll('.room-thumb'));
   document.querySelectorAll('.room-thumb').forEach(function (thumb) {
     thumb.addEventListener('click', function () {
       if (!mainImg) return;
@@ -171,6 +177,82 @@
       thumb.classList.add('is-active');
     });
   });
+
+  /* ---------- лайтбокс ---------- */
+  var lightbox = null;
+  var lightboxImg = null;
+  var lightboxCounter = null;
+  var lightboxSources = [];
+  var lightboxIndex = 0;
+
+  function buildLightbox() {
+    lightbox = document.createElement('div');
+    lightbox.className = 'lightbox';
+    lightbox.hidden = true;
+    lightbox.setAttribute('role', 'dialog');
+    lightbox.setAttribute('aria-modal', 'true');
+    lightbox.setAttribute('aria-label', 'Просмотр фотографий');
+    lightbox.innerHTML =
+      '<button type="button" class="lightbox__close" aria-label="Закрыть">✕</button>' +
+      '<button type="button" class="lightbox__prev" aria-label="Предыдущее фото">‹</button>' +
+      '<img alt="Фото гостиницы «Газовик»">' +
+      '<button type="button" class="lightbox__next" aria-label="Следующее фото">›</button>' +
+      '<span class="lightbox__counter"></span>';
+    document.body.appendChild(lightbox);
+    lightboxImg = lightbox.querySelector('img');
+    lightboxCounter = lightbox.querySelector('.lightbox__counter');
+    lightbox.querySelector('.lightbox__close').addEventListener('click', closeLightbox);
+    lightbox.querySelector('.lightbox__prev').addEventListener('click', function () { stepLightbox(-1); });
+    lightbox.querySelector('.lightbox__next').addEventListener('click', function () { stepLightbox(1); });
+    lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', function (e) {
+      if (!lightbox || lightbox.hidden) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') stepLightbox(-1);
+      if (e.key === 'ArrowRight') stepLightbox(1);
+    });
+  }
+
+  function showLightbox(index) {
+    if (!lightbox) buildLightbox();
+    lightboxIndex = (index + lightboxSources.length) % lightboxSources.length;
+    lightboxImg.src = lightboxSources[lightboxIndex];
+    lightboxCounter.textContent = (lightboxIndex + 1) + ' / ' + lightboxSources.length;
+    lightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+    lightbox.querySelector('.lightbox__close').focus();
+  }
+
+  function stepLightbox(dir) {
+    showLightbox(lightboxIndex + dir);
+  }
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.js-lightbox').forEach(function (btn, i, all) {
+    btn.addEventListener('click', function () {
+      lightboxSources = all.map(function (b) { return b.getAttribute('data-full'); });
+      showLightbox(i);
+    });
+  });
+
+  if (mainImg) {
+    var zoomBtn = document.getElementById('roomZoom');
+    var openRoom = function () {
+      lightboxSources = galleryItems.length
+        ? galleryItems.map(function (t) { return t.getAttribute('data-src'); })
+        : [mainImg.src];
+      var active = galleryItems.findIndex(function (t) { return t.classList.contains('is-active'); });
+      showLightbox(active > -1 ? active : 0);
+    };
+    var mainFigure = mainImg.closest('.room-detail__main');
+    if (mainFigure) mainFigure.addEventListener('click', openRoom);
+    if (zoomBtn) zoomBtn.addEventListener('click', function (e) { e.stopPropagation(); openRoom(); });
+  }
 
   /* ---------- поиск: даты ---------- */
   var searchForm = document.getElementById('searchForm');
@@ -205,4 +287,33 @@
       });
     }
   }
+  /* ---------- нижняя панель: подсветка активного раздела ---------- */
+  var mobileBar = document.querySelector('.mobile-bar');
+  if (mobileBar) {
+    var path = location.pathname.replace(/\/+$/, '') || '/';
+    if (path.indexOf('/bronirovanie') === 0) {
+      var bookLink = mobileBar.querySelector('.mobile-bar__book');
+      if (bookLink) {
+        bookLink.setAttribute('href', '#booking');
+        bookLink.setAttribute('aria-label', 'Перейти к форме брони');
+        bookLink.innerHTML = bookLink.innerHTML.replace('Забронировать', 'К форме');
+        bookLink.addEventListener('click', function (e) {
+          var target = document.getElementById('booking');
+          if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        });
+      }
+    }
+    mobileBar.querySelectorAll('a').forEach(function (a) {
+      var href = (a.getAttribute('href') || '').replace(/\/+$/, '') || '/';
+      if (href !== '/' && href.charAt(0) === '/' && path.indexOf(href) === 0) a.setAttribute('aria-current', 'page');
+    });
+  }
+
+  /* ---------- подсветка текущего пункта меню ---------- */
+  var navLinks = document.querySelectorAll('.nav__list a');
+  var currentPath = location.pathname.replace(/\/+$/, '') || '/';
+  navLinks.forEach(function (a) {
+    var href = (a.getAttribute('href') || '').replace(/\/+$/, '') || '/';
+    if (href !== '/' && currentPath.indexOf(href) === 0) a.setAttribute('aria-current', 'page');
+  });
 })();

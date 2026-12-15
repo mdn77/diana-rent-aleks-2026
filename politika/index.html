@@ -27,7 +27,7 @@
 <link rel="icon" href="/diana-rent-aleks-2026/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/diana-rent-aleks-2026/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/diana-rent-aleks-2026/site.webmanifest">
-<link rel="stylesheet" href="/diana-rent-aleks-2026/assets/css/style.css?v=1797277963">
+<link rel="stylesheet" href="/diana-rent-aleks-2026/assets/css/style.css?v=1797303391">
 <script type="application/ld+json">{
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -216,8 +216,27 @@
 </footer>
 
 <div class="float-actions">
-  <a class="fab fab--wa" href="https://wa.me/79138181374" target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg><use href="#i-whatsapp"></use></svg></a>    <button class="fab fab--ai" type="button" id="aiOpen" aria-controls="aiPanel" aria-expanded="false" aria-label="Открыть ИИ-консультанта"><svg><use href="#i-chat"></use></svg><span class="fab__label">Спросить ИИ</span></button>
+  <a class="fab fab--wa" href="https://wa.me/79138181374" target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg><use href="#i-whatsapp"></use></svg></a>    <button class="fab fab--ai js-ai-open" type="button" aria-controls="aiPanel" aria-expanded="false" aria-label="Открыть ИИ-консультанта"><svg><use href="#i-chat"></use></svg><span class="fab__label">Спросить ИИ</span></button>
 </div>
+
+<nav class="mobile-bar" aria-label="Быстрые действия">
+  <a href="tel:+79138181374">
+    <svg aria-hidden="true"><use href="#i-phone"></use></svg>
+    Позвонить
+  </a>
+    <a href="https://wa.me/79138181374" target="_blank" rel="noopener">
+    <svg aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+    WhatsApp
+  </a>
+    <button class="mobile-bar__ai js-ai-open" type="button" aria-controls="aiPanel" aria-expanded="false">
+    <svg aria-hidden="true"><use href="#i-chat"></use></svg>
+    ИИ-чат
+  </button>
+  <a class="mobile-bar__book" href="/diana-rent-aleks-2026/bronirovanie/">
+    <svg aria-hidden="true"><use href="#i-calendar"></use></svg>
+    Забронировать
+  </a>
+</nav>
 
 <section class="ai-panel" id="aiPanel" aria-label="ИИ-консультант" hidden>
   <header class="ai-panel__head">
@@ -250,7 +269,7 @@
 window.GZH = {
   metrikaId: 0};
 </script>
-<script src="/diana-rent-aleks-2026/assets/js/main.js?v=1797278162" defer></script>
+<script src="/diana-rent-aleks-2026/assets/js/main.js?v=1797303566" defer></script>
 
 <script>
 document.addEventListener('submit', function (e) {
